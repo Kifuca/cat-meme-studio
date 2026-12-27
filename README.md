@@ -58,7 +58,7 @@
 ### 方式二：跑源码（二次开发）
 
 ```bash
-git clone https://github.com/__OWNER__/cat-meme-studio.git
+git clone https://github.com/Kifuca/cat-meme-studio.git
 cd cat-meme-studio
 npm install        # 或 bun install
 npm run dev        # Vite 开发服务器
