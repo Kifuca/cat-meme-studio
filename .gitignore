@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# build outputs
+dist/
+dist-single/
+*.local
+
+# logs & editor
+*.log
+npm-debug.log*
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+
+# scratch / local material packs (never commit)
+素材库/
+_*/

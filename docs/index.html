@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>喵梗工坊 · Cat Meme Studio — 在线版</title>
+<meta name="description" content="单文件离线猫 meme 视频生成器：465 条素材、绿幕抠像、8 套模板、WebM 导出。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd23f' stroke='%231e1b18' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='34'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E" />
+<style>
+  :root { --ink:#1e1b18; --yellow:#ffd23f; --mint:#7ee0c3; --paper:#fbf7ef; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:var(--paper); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background-image:radial-gradient(rgba(30,27,24,.12) 1px, transparent 1.2px);
+    background-size:22px 22px; padding:24px;
+  }
+  .card {
+    max-width:640px; width:100%; background:#fff; border:3px solid var(--ink);
+    border-radius:24px; padding:40px 36px; box-shadow:8px 8px 0 var(--ink); text-align:center;
+  }
+  .logo { font-size:56px; line-height:1; }
+  h1 { font-size:clamp(26px,5vw,38px); margin:14px 0 6px; letter-spacing:.02em; }
+  .sub { font-family:ui-monospace,monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#8a8178; }
+  p.desc { font-size:15px; line-height:1.8; color:#4f4740; margin:18px 0 26px; }
+  .btn {
+    display:inline-block; background:var(--yellow); color:var(--ink); text-decoration:none;
+    border:2.5px solid var(--ink); border-radius:999px; padding:14px 30px; font-size:17px; font-weight:800;
+    box-shadow:4px 4px 0 var(--ink); transition:transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn.secondary { background:var(--mint); margin-top:12px; font-size:14px; padding:11px 22px; }
+  .feats { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:26px 0 4px; }
+  .feat { font-size:12px; font-weight:700; border:2px solid var(--ink); border-radius:8px; padding:5px 10px; background:var(--paper); }
+  .note { font-size:12px; color:#8a8178; margin-top:22px; line-height:1.7; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">🐱</div>
+    <h1>喵梗工坊 · Cat Meme Studio</h1>
+    <div class="sub">Single-file · Offline · Cat Meme Video Maker</div>
+    <p class="desc">
+      单文件、免安装、离线可用的<b>猫 meme 视频生成器</b>：<br />
+      465 条素材画廊 · 绿幕抠像 · 8 套一键模板 · 横纵独立拉伸 · WebM 导出
+    </p>
+    <a class="btn" href="./cat-meme-studio.html">🚀 打开 Cat Meme Studio</a><br />
+    <a class="btn secondary" href="https://github.com/__OWNER__/cat-meme-studio">⭐ 给仓库点个 Star</a>
+    <div class="feats">
+      <span class="feat">🐈 465 条素材</span>
+      <span class="feat">🟢 绿幕抠像</span>
+      <span class="feat">🎭 8 套模板</span>
+      <span class="feat">↔️ 宽猫拉伸</span>
+      <span class="feat">🌙 夜间模式</span>
+      <span class="feat">📱 移动端适配</span>
+      <span class="feat">📤 WebM 导出</span>
+    </div>
+    <p class="note">
+      首次打开需加载约 15 MB 单文件，请稍候；素材版权归各原作者，仅供个人非商业创作。<br />
+      建议使用桌面版 Chrome / Edge。
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* 默认：暖纸黑墨波普漫画工坊 (Warm Cream Comic Pop) */
+  --studio-bg: #f6efe2;
+  --studio-panel: #fffdf7;
+  --studio-surface: #ffffff;
+  --studio-muted: #efe5d3;
+  --studio-border: #1e1b18;
+  --studio-ink: #18181b;
+  --studio-subink: #57534e;
+  --studio-accent: #ff6b35;
+  --studio-accent-hover: #ff5416;
+  --studio-pop: #ffd23f;
+  --studio-sky: #2563eb;
+  --studio-mint: #0d9488;
+  --studio-rose: #e11d48;
+  --studio-shadow: #1e1b18;
+  --stage-mat: #ebe1ce;
+  --stage-dot: rgba(30, 27, 24, 0.14);
+}
+
+html.theme-night {
+  color-scheme: dark;
+  /* 升级夜间模式：深空墨蓝 + 锐利冷灰描边 + 高亮霓虹橙黄 */
+  --studio-bg: #0f111a;
+  --studio-panel: #161925;
+  --studio-surface: #1f2335;
+  --studio-muted: #282d44;
+  --studio-border: #3d4466;
+  --studio-ink: #f3f6ff;
+  --studio-subink: #9ca5c4;
+  --studio-accent: #ff7847;
+  --studio-accent-hover: #ff9166;
+  --studio-pop: #ffd23f;
+  --studio-sky: #38bdf8;
+  --studio-mint: #2dd4bf;
+  --studio-rose: #fb7185;
+  --studio-shadow: #05060b;
+  --stage-mat: #0b0d14;
+  --stage-dot: rgba(148, 163, 184, 0.14);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--studio-bg);
+    color: var(--studio-ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* 画布区漫画网点底纹 */
+.comic-stage-mat {
+  background-color: var(--stage-mat);
+  background-image: radial-gradient(var(--stage-dot) 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+/* 触感按钮按压反馈 */
+.comic-btn {
+  border: 2px solid var(--studio-border);
+  box-shadow: 2px 2px 0px var(--studio-shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, color 0.12s ease;
+}
+.comic-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--studio-shadow);
+}
+.comic-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 0px 0px 0px var(--studio-shadow);
+}
+.comic-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.comic-card {
+  border: 2px solid var(--studio-border);
+  box-shadow: 3px 3px 0px var(--studio-shadow);
+}
+
+.comic-input {
+  border: 2px solid var(--studio-border);
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  outline: none;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.comic-input:focus {
+  box-shadow: 2px 2px 0px var(--studio-accent);
+}
+
+/* 自定义滑块样式（移动端放大触控圆点） */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--studio-muted);
+  border: 1.5px solid var(--studio-border);
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--studio-pop);
+  border: 2px solid var(--studio-border);
+  cursor: pointer;
+  box-shadow: 1px 1px 0px var(--studio-shadow);
+}
+
+@media (max-width: 1023px) {
+  input[type='range']::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* 隐藏移动端横向滚动标签栏的滚动条 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 自定义细滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--studio-muted);
+  border: 1.5px solid var(--studio-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--studio-pop);
+}
+
+.safe-pb {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
